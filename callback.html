@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tesla OAuth callback</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 3em auto;
+         max-width: 42em; padding: 0 1em; line-height: 1.5; }
+  code { display: block; word-break: break-all; background: #f2f2f2;
+         padding: 1em; border-radius: 6px; font-size: 1.05em; }
+  button { font-size: 1em; padding: 0.5em 1.2em; margin-top: 1em; }
+</style>
+</head>
+<body>
+<h1>Tesla authorization code</h1>
+<p>Copy this code and paste it into the bridge setup:</p>
+<p><code>python tesla_bridge.py exchange-code &lt;CODE&gt;</code></p>
+<code id="code">(no code in URL)</code>
+<button id="copy">Copy code</button>
+<p>The code expires quickly and can be used once. Nothing on this page
+sends the code anywhere; it is read from the URL in your browser only.</p>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code");
+  if (code) {
+    document.getElementById("code").textContent = code;
+  } else if (params.get("error")) {
+    document.getElementById("code").textContent =
+      "Error: " + params.get("error") + " " + (params.get("error_description") || "");
+  }
+  document.getElementById("copy").addEventListener("click", function () {
+    if (code) navigator.clipboard.writeText(code);
+  });
+</script>
+</body>
+</html>
